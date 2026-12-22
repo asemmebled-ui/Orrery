@@ -1,0 +1,93 @@
+/* Star chart */
+.chart { position: absolute; inset: 0; background: var(--nebula, none); }
+.chart svg.sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform 200ms cubic-bezier(0.5, 0, 0.9, 0.5), opacity 200ms ease-in; }
+.chart[data-travel='true'] svg.sky { transform: scale(2.6); opacity: 0; }
+.chart[data-travel='true'] .held { opacity: 0; }
+.sky text { font-family: var(--font-ui); }
+.sky .dust { stroke: var(--text); stroke-linecap: round; fill: none; }
+.sky .ring { fill: none; stroke: var(--line); stroke-width: 0.8; }
+.sky .ring.faint { stroke: var(--hair); }
+.sky .ring.dashed { stroke-dasharray: 1.5 6; stroke-linecap: round; }
+.sky .neat { fill: none; stroke: var(--line); stroke-width: 1; }
+.sky .neat-ticks { stroke: var(--accent); stroke-width: 3; opacity: 0.55; fill: none; }
+.sky .coord { font: 500 9.5px var(--font-mono); fill: var(--dim); }
+
+.orrery .orbit { fill: none; stroke: var(--line); stroke-width: 0.8; }
+.orrery .arm { stroke: var(--accent); stroke-width: 0.9; opacity: 0.55; }
+.orrery .planet { fill: var(--field); stroke: var(--accent); stroke-width: 1.2; }
+.orrery .planet.solid { fill: var(--accent); }
+.orrery .sun { fill: var(--accent); }
+.orrery .teeth { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+.orrery .spin { transform-origin: 0 0; animation: turn var(--period) linear infinite; }
+.chart[data-paused='true'] .spin { animation-play-state: paused; }
+.orrery .progress { fill: none; stroke: var(--signal); stroke-width: 3; transition: stroke-dashoffset 180ms linear; }
+.orrery .hub { cursor: pointer; }
+.orrery .hub:hover .sun, .orrery .hub:focus-visible .sun { fill: var(--text); }
+.orrery .hub:focus-visible { outline: none; }
+.orrery .hub:focus-visible .focus { opacity: 1; }
+.orrery .focus { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+.orrery .prompt { font-size: 13px; fill: var(--dim); text-anchor: middle; }
+
+.constellation .zone { fill: transparent; }
+.constellation .figure, .constellation .drawn, .constellation .title, .constellation .latin { pointer-events: none; }
+.constellation .figure { fill: none; stroke: var(--line); stroke-width: 0.9; stroke-dasharray: 1 5; stroke-linecap: round; }
+.constellation .drawn { fill: none; stroke: var(--trace); stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--move) var(--ease); }
+.constellation[data-on='true'] .drawn { stroke-dashoffset: 0; }
+.constellation .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 21px; fill: var(--text); text-anchor: middle; }
+.constellation .title, .constellation .latin { paint-order: stroke; stroke: var(--field); stroke-width: 6px; stroke-linejoin: round; }
+.constellation .latin { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 13px; fill: var(--dim); text-anchor: middle; }
+[data-theme='signal'] .constellation .title { font-size: 16px; }
+[data-theme='signal'] .constellation .latin { font-size: 11px; }
+[data-theme='uranohoshi'] .constellation .title { font-size: 18px; }
+[data-theme='uranohoshi'] .constellation .latin { font-weight: 400; }
+[data-theme='deep-field'] .constellation .title, [data-theme='deep-field'] .constellation .latin { stroke-width: 0; }
+[data-theme='deep-field'] .star .name { stroke-width: 2px; }
+[data-theme='deep-field'] .star .hollow { stroke: var(--c); }
+
+.star { cursor: pointer; }
+.star[data-built='false'] { cursor: default; }
+.star .hit { fill: transparent; }
+.star .core, .star .rays { fill: var(--c); transition: opacity var(--fast); }
+.star .hollow { fill: var(--field); stroke: var(--dim); stroke-width: 1; opacity: 0.8; }
+.star .fav { fill: none; stroke: var(--accent); stroke-width: 0.9; }
+.star .halo { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0; transition: opacity var(--fast); }
+.star:hover .halo, .star:focus-visible .halo { opacity: 1; }
+.star:focus-visible { outline: none; }
+.star:focus-visible .halo { stroke-width: 2.4; }
+.star .name { font-size: 12.5px; fill: var(--dim); opacity: 0; transition: opacity var(--fast); paint-order: stroke; stroke: var(--field); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.star[data-built='true'] .name { fill: var(--text); }
+.constellation[data-on='true'] .star .name, .star[data-named='true'] .name { opacity: 1; pointer-events: auto; }
+.star:hover .name, .star:focus-visible .name { font-weight: 700; }
+.chart[data-choosing='true'] .constellation:not([data-on='true']) .title, .chart[data-choosing='true'] .constellation:not([data-on='true']) .latin { opacity: 0.35; }
+.chart[data-choosing='true'] .star[data-lit='false'] { opacity: 0.22; }
+.chart[data-choosing='true'] .star[data-lit='true'] .halo { opacity: 1; stroke: var(--signal); }
+
+.held { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 252px; padding: 16px 18px; text-align: center; background: var(--panel); border: 1px solid var(--signal); border-radius: var(--radius); animation: fade var(--fast); }
+.held h2 { font-size: 19px; margin-bottom: 4px; }
+.held .names { font-size: 13px; }
+.held .row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.held.passive { pointer-events: none; }
+
+/* List view: a printed star catalogue */
+.list { position: absolute; inset: 0; overflow: auto; padding: 20px 26px 30px; animation: fade var(--fast); }
+.list .filter { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.list .filter .input { width: 300px; }
+.catalogue { columns: 330px; column-gap: 34px; }
+.catalogue section { break-inside: avoid; margin-bottom: 20px; }
+.catalogue h2 { display: flex; align-items: baseline; gap: 10px; font-size: 21px; padding-bottom: 5px; border-bottom: 1px solid var(--accent); }
+.catalogue h2 small { font-size: 13.5px; color: var(--dim); }
+.entry-row { display: grid; grid-template-columns: minmax(0, 1fr) 26px; border-bottom: 1px solid var(--hair); }
+.entry-row .open { display: grid; grid-template-columns: 22px 20px minmax(0, 1fr); align-items: center; gap: 9px; height: 30px; text-align: left; }
+.entry-row .open .no { font-size: 11.5px; color: var(--dim); }
+.entry-row .open svg { color: var(--accent); }
+[data-theme='uranohoshi'] .entry-row .open svg { color: var(--signal); }
+.entry-row:hover { background: var(--wash); }
+.entry-row .open:focus-visible { outline-offset: -2px; }
+.entry-row[data-built='false'] .open { cursor: default; color: var(--dim); }
+.entry-row[data-built='false'] .open svg { color: var(--dim); }
+.unbuilt { width: 7px; height: 7px; border: 1px solid var(--dim); border-radius: 50%; place-self: center; }
+.fav-btn { display: grid; place-items: center; color: var(--dim); opacity: 0; }
+.entry-row:hover .fav-btn, .fav-btn:focus-visible, .fav-btn[aria-pressed='true'] { opacity: 1; }
+.fav-btn[aria-pressed='true'] svg { fill: var(--accent); color: var(--accent-ink); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 34px; }
+.shelf:not(:empty) { margin-bottom: 4px; }

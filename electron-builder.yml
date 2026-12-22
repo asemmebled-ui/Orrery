@@ -1,0 +1,42 @@
+appId: local.orrery.app
+productName: Orrery
+directories: { output: dist, buildResources: build }
+files:
+  - out/**
+  - package.json
+  # Only the Windows x64 build of the model runtime is used.
+  - '!**/node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**'
+  - '!**/node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
+  - '!**/node_modules/onnxruntime-node/script/**'
+  # Only the graphics card needs these, and the models run on the processor.
+  - '!**/node_modules/onnxruntime-node/bin/**/{DirectML,dxcompiler,dxil}.dll'
+  # Orrery reads text with the best data only. Keep every tesseract.js-core engine: it loads the full ones, whatever its own code suggests.
+  - '!**/node_modules/@tesseract.js-data/eng/4.0.0/**'
+  - '!**/node_modules/@hyzyla/pdfium/dist/*base64*'
+  - '!**/node_modules/**/*.map'
+  # Copies of the text reader meant for browsers.
+  - '!**/node_modules/tesseract.js-core/*.wasm.js'
+  - '!**/node_modules/tesseract.js/dist/**'
+# Native code cannot load from inside the archive, and neither can worker threads or what they need.
+asarUnpack:
+  - '**/node_modules/sharp/**'
+  - '**/node_modules/@img/**'
+  - '**/node_modules/onnxruntime-node/**'
+  - '**/node_modules/onnxruntime-common/**'
+  - '**/node_modules/@tesseract.js-data/**'
+  - '**/node_modules/{tesseract.js,tesseract.js-core,bmp-js,idb-keyval,is-url,node-fetch,whatwg-url,tr46,webidl-conversions,regenerator-runtime,wasm-feature-detect,zlibjs}/**'
+extraResources:
+  - { from: resources/bin, to: bin }
+  - { from: build/icon.png, to: icon.png }
+  - { from: licences, to: licences }
+  # The model runtime needs these, and not every PC has them. qpdf brings the same files.
+  - { from: resources/bin/qpdf, to: app.asar.unpacked/node_modules/onnxruntime-node/bin/napi-v6/win32/x64, filter: ['msvcp140.dll', 'msvcp140_1.dll', 'msvcp140_atomic_wait.dll', 'vcruntime140.dll', 'vcruntime140_1.dll'] }
+electronLanguages: [en-US, en-GB]
+npmRebuild: false
+win: { icon: build/icon.ico }
+nsis: { include: build/installer.nsh, oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, artifactName: 'Orrery-Setup-${version}.${ext}' }
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true

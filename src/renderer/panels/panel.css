@@ -1,0 +1,15 @@
+.capture { margin: 0; overflow: hidden; cursor: crosshair; user-select: none; background: var(--field); }
+.capture img, .capture #dim { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+.capture #dim { background: var(--caption-box); opacity: 0.55; }
+.capture #area { position: fixed; outline: 2px solid var(--accent); box-shadow: 0 0 0 9999px color-mix(in srgb, var(--caption-edge) 42%, transparent); }
+.capture #area:not([hidden]) ~ #hint { opacity: 0; }
+.capture #size { position: absolute; left: 0; bottom: calc(100% + 6px); padding: 3px 8px; font: 13px var(--font-mono); background: var(--field); color: var(--text); white-space: nowrap; }
+.capture #size[data-inside='true'] { bottom: auto; top: 6px; left: 6px; }
+.capture #hint { position: fixed; left: 50%; top: 38px; transform: translateX(-50%); padding: 10px 18px; font-size: 15px; background: var(--field); color: var(--text); border: 1px solid var(--accent); pointer-events: none; }
+.mini { margin: 0; overflow: hidden; user-select: none; }
+.mini-timer { box-sizing: border-box; height: 100vh; display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 10px; padding: 0 12px; background: var(--field); color: var(--text); border: 1px solid var(--accent); -webkit-app-region: drag; }
+.mini-timer b { display: block; font: 500 25px/1.05 var(--font-mono); }
+.mini-timer small { color: var(--dim); font-size: 12.5px; }
+.mini-timer .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; -webkit-app-region: no-drag; }
+.mini-timer .buttons button { width: 28px; height: 28px; display: grid; place-items: center; color: var(--dim); }
+.mini-timer .buttons button:hover { color: var(--text); background: var(--wash); }

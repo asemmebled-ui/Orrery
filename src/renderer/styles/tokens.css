@@ -1,0 +1,134 @@
+/* Every colour in Orrery comes from here. tests/unit/themes.test.ts checks the contrast of each theme. */
+:root {
+  --font-ui: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', 'Yu Gothic UI', sans-serif;
+  --font-mono: 'Spline Sans Mono Variable', 'Cascadia Mono', 'Yu Gothic UI', monospace;
+  --font-display: 'IM Fell Double Pica', 'Yu Mincho', Georgia, serif;
+  --display-weight: 400;
+  --display-style: italic;
+  --bar: 38px;
+  --radius: 2px;
+  /* Paper stays white in every theme, because the finished page is. */
+  --paper: #ffffff;
+  /* Drawn over videos, the same in every theme because the result is. */
+  --caption-edge: #000; --label-dark: #000; --label-light: #fff; --caption-box: rgb(0 0 0 / 0.69);
+  --ink: #15181d;
+  --form: #6f9ed6;
+  --channel-red: #e0604f;
+  --channel-green: #4fa564;
+  --channel-blue: #5487d8;
+  --fast: 150ms;
+  --move: 220ms;
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --line: color-mix(in srgb, var(--accent) 34%, transparent);
+  --hair: color-mix(in srgb, var(--text) 14%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  /* The accent as readable words. A theme with a pale accent sets a darker one. */
+  --accent-ink: var(--accent);
+}
+
+[data-theme='observatory'] {
+  color-scheme: dark;
+  --chrome: #0b1524;
+  --field: #0f1c30;
+  --panel: #14243c;
+  --raised: #1b2e4b;
+  --text: #efe7d4;
+  --dim: #aeb4b4;
+  --accent: #d0a85e;
+  --on-accent: #1a1408;
+  --signal: #74c7b5;
+  --danger: #f2937a;
+  --star: #f6ecd2;
+}
+
+[data-theme='atlas'] {
+  color-scheme: light;
+  --chrome: #e2d3b3;
+  --field: #ecdfc3;
+  --panel: #f3e9d2;
+  --raised: #faf3e2;
+  --text: #2b2620;
+  --dim: #5f5341;
+  --accent: #8a3f1d;
+  --on-accent: #fbf3e0;
+  --signal: #1d5f63;
+  --danger: #a1251b;
+  --star: #2b2620;
+}
+
+[data-theme='deep-field'] {
+  color-scheme: dark;
+  --chrome: #07070d;
+  --field: #0a0a12;
+  --panel: #12121d;
+  --raised: #1b1b2a;
+  --text: #ece8f2;
+  --dim: #a9a5b8;
+  --accent: #ff8a5c;
+  --on-accent: #1d0a03;
+  --signal: #4bd6c4;
+  --danger: #ff7d92;
+  --star: #fff6ea;
+  --nebula:
+    radial-gradient(ellipse 46% 40% at 82% 20%, rgb(245 111 161 / 0.15), transparent),
+    radial-gradient(ellipse 34% 46% at 66% 40%, rgb(255 138 92 / 0.09), transparent),
+    radial-gradient(ellipse 44% 44% at 16% 82%, rgb(75 214 196 / 0.12), transparent);
+  --star-pdf: #ff9d6e;
+  --star-images: #f56fa1;
+  --star-downloads: #6fd3ff;
+  --star-media: #4bd6c4;
+  --star-files: #ffd166;
+  --star-text: #a5e07a;
+  --star-everyday: #ff7d92;
+}
+
+[data-theme='signal'] {
+  color-scheme: dark;
+  --font-display: 'Spline Sans Mono Variable', monospace;
+  --display-weight: 500;
+  --display-style: normal;
+  --chrome: #06100b;
+  --field: #08150e;
+  --panel: #0d1f15;
+  --raised: #143021;
+  --text: #a9f5bd;
+  --dim: #6fbd88;
+  --accent: #7dfba0;
+  --on-accent: #04140a;
+  --signal: #ffc45c;
+  --danger: #ff8f70;
+  --star: #c6ffd4;
+}
+
+[data-theme='uranohoshi'] {
+  color-scheme: light;
+  --font-display: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --display-weight: 750;
+  --display-style: normal;
+  --radius: 6px;
+  --chrome: #d3ecf8;
+  --field: #e6f5fc;
+  --panel: #f7fcff;
+  --raised: #ffffff;
+  --text: #0d3553;
+  --dim: #3f637d;
+  --accent: #f2952b;
+  --accent-ink: #934600;
+  --on-accent: #2b1500;
+  --signal: #0a6aa2;
+  --danger: #b3261e;
+  --star: #0a6aa2;
+  --line: color-mix(in srgb, #0a6aa2 36%, transparent);
+  --hair: color-mix(in srgb, #0d3553 16%, transparent);
+}
+
+[data-motion='reduced'] {
+  --fast: 0ms;
+  --move: 0ms;
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition: none !important;
+}

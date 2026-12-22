@@ -1,0 +1,43 @@
+{
+  "ffmpeg": {
+    "version": "9.1",
+    "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
+    "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+    "source": "Windows build linked from ffmpeg.org",
+    "extract": { "ffmpeg.exe": "bin/ffmpeg.exe", "ffprobe.exe": "bin/ffprobe.exe" }
+  },
+  "qpdf": {
+    "version": "12.4.4",
+    "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-msvc64.zip",
+    "sha256": "1923ff288877af3ed67dcf3cfa2ef17eebb7e7b230f6775beeb2aa85dbd6cdad",
+    "source": "Official qpdf release",
+    "extractDir": "bin"
+  },
+  "yt-dlp": {
+    "version": "2026.12.12",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+    "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6",
+    "source": "Official yt-dlp release"
+  },
+  "deno": {
+    "version": "2.9.9",
+    "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip",
+    "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
+    "source": "Official Deno release (JavaScript runtime yt-dlp uses for YouTube)",
+    "extract": { "deno.exe": "deno.exe" }
+  },
+  "7zip": {
+    "version": "26.06",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+    "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+    "source": "Official 7-Zip release",
+    "sevenZip": ["7z.exe", "7z.dll", "License.txt"]
+  },
+  "7zr": {
+    "version": "26.06",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe",
+    "sha256": "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc",
+    "source": "Official 7-Zip release (used only by this script to unpack 7-Zip)",
+    "setupOnly": true
+  }
+}

@@ -1,0 +1,27 @@
+Orrery includes work by other people. Each part keeps its own licence. The texts are in this folder.
+
+Separate programs, in resources\bin, not changed in any way:
+
+ffmpeg 9.1 (essentials build from gyan.dev)
+  Licence: GNU General Public License, version 3. See "GPL 3.txt".
+  Source: https://github.com/FFmpeg/FFmpeg/tree/n9.1
+  How this copy was built, and the source of its parts: https://www.gyan.dev/ffmpeg/builds/
+  This exact file: https://github.com/GyanD/codexffmpeg/releases/tag/9.1
+
+yt-dlp 2026.12.12
+  Its own code is in the public domain. The Windows program also holds parts under the
+  GNU General Public License, version 3, and others. See the two yt-dlp files and "GPL 3.txt".
+  Source: https://github.com/yt-dlp/yt-dlp/tree/2026.12.12
+
+qpdf 12.4.4: Apache License 2.0. Source: https://github.com/qpdf/qpdf/tree/v12.4.4
+Deno 2.9.9: MIT. Source: https://github.com/denoland/deno/tree/v2.9.9
+7-Zip 26.06: GNU LGPL and others, with the unRAR limit on making a RAR packer. Source: https://github.com/ip7z/7zip/tree/26.06
+
+Microsoft Visual C++ runtime files (msvcp140*.dll, vcruntime140*.dll) are Microsoft's, passed on as its terms allow.
+
+Inside Orrery: see "Packages.txt". Electron and Chromium: see LICENSE.electron.txt and
+LICENSES.chromium.html in the folder of the program.
+The passphrase word list is the EFF large word list, by the Electronic Frontier Foundation, CC BY 3.0 US.
+
+Two models are fetched only when a tool first needs them, and are not part of this package:
+BiRefNet lite (MIT) and Real-ESRGAN (BSD 3-Clause; its Vulkan program is MIT).
